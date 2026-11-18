@@ -14,7 +14,7 @@ Curso de metagenómica en R, desde cero, en español: del control de calidad de 
 
 La metagenómica estudia el ADN de una comunidad completa, no de un solo organismo. Cuando se secuencia un cultivo de microalga, en el tubo hay también bacterias que viven con ella, y las lecturas mezclan el ADN de todos. Este curso enseña a trabajar con esos datos: limpiar lecturas, ensamblarlas, clasificarlas, agruparlas en genomas (MAGs), anotarlas y buscar en ellas funciones, resistencia a antibióticos y transferencia de genes.
 
-Los ejemplos del curso usan los flujos de trabajo reales del laboratorio con *Chlorella vulgaris* y *Scenedesmus acutus*: MEGAHIT para ensamblar, Kraken2 para clasificar, MaxBin2 para agrupar en bins, CheckM2 para evaluarlos, Prokka y eggNOG-mapper para anotar, RGI y CARD para el resistoma, MOB-suite para transferencia y Random Forest para priorizar interacciones.
+Los ejemplos del curso usan los flujos de trabajo del laboratorio con *Chlorella vulgaris* y *Scenedesmus acutus*: MEGAHIT para ensamblar, Kraken2 para clasificar, MaxBin2 para agrupar en bins, CheckM2 para evaluarlos, Prokka y eggNOG-mapper para anotar, RGI y CARD para el resistoma, MOB-suite para transferencia y Random Forest para priorizar interacciones.
 
 ### Datos públicos, desde cero
 
