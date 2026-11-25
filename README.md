@@ -79,3 +79,16 @@ Dos temas se enseñan en un solo lugar para no repetirlos en los tres cursos: la
 
 - **Lista:** lección 01.
 - **En preparación:** lecciones 02 a 14.
+
+## Bloque nuevo: Microbioma 16S
+
+El repositorio tiene un segundo bloque, de amplicones 16S, en la carpeta
+[microbioma-16s](microbioma-16s/): qué es el gen 16S y sus regiones
+variables, cómo pasar de lecturas a ASVs con DADA2, cómo asignar
+taxonomía con SILVA, cómo medir diversidad alfa y beta y cómo visualizar
+y comparar comunidades. Todo desde cero, en R y en español, con los datos
+públicos del procedimiento estándar de MiSeq del laboratorio de Schloss
+(heces de ratón, región V4, Illumina MiSeq 2x250).
+
+- **Lista:** lección 01, Qué es el microbioma y el gen 16S.
+- **En preparación:** lecciones 02 a 05.
