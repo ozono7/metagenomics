@@ -364,22 +364,45 @@ cat("Lecturas R1 del Mock:", tabla$lecturas_R1[tabla$muestra == "Mock"], "\n")
 # --------------------------------------------------------------------------
 # 10. Paleta y tema
 # --------------------------------------------------------------------------
-# Paleta Okabe-Ito (compatible con visión de color deficiente).
+# Paleta EVA-01 (Publication Light) + acentos de contraste EVA-02.
+eva_control <- "#90EE90"
+eva_purpura <- "#8E7CC3"
+eva_magenta <- "#FF1493"
+eva_violeta <- "#5E4396"
+eva_lavanda <- "#C5B4E3"
+eva_ambar   <- "#FF9F1C"
+eva_gris    <- "#BDBDBD"
+eva_rojo02  <- "#E63946"
+eva_naranja <- "#FF6B00"
+eva_carmesi <- "#9D0208"
+eva_tinta   <- "#1A1A1A"
+eva_subtxt  <- "#4A4A4A"
+
 col_periodo <- c(
-  "Temprano" = "#0072B2",
-  "Tardío" = "#D55E00",
-  "Mock" = "#999999"
+  "Temprano" = eva_purpura,
+  "Tardío"   = eva_rojo02,
+  "Mock"     = eva_gris
 )
 
-# Tema común: sin título dentro de la imagen, leyenda abajo, títulos de
-# ejes en negrita.
-tema_fig <- theme_minimal(base_size = 12) +
+# Tema común de publicación: marco negro nítido, cuadrícula mayor punteada,
+# sin cuadrícula menor, títulos centrados, leyenda abajo y ejes en negrita.
+tema_publicacion <- theme_minimal(base_size = 12) +
   theme(
+    plot.title = element_text(face = "bold", size = 13, hjust = 0.5, color = eva_tinta),
+    plot.subtitle = element_text(size = 10.5, hjust = 0.5, color = eva_subtxt),
+    plot.title.position = "plot",
+    axis.title = element_text(face = "bold", size = 12, color = eva_tinta),
+    axis.text = element_text(size = 10.5, color = eva_tinta),
+    axis.ticks = element_line(color = eva_tinta, linewidth = 0.5),
+    panel.border = element_rect(color = eva_tinta, fill = NA, linewidth = 0.7),
+    panel.grid.major = element_line(color = "gray84", linetype = "dotted", linewidth = 0.45),
+    panel.grid.minor = element_blank(),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
     legend.position = "bottom",
-    legend.title = element_text(face = "bold"),
-    axis.title = element_text(face = "bold"),
-    axis.text = element_text(size = 11),
-    panel.grid.minor = element_blank()
+    legend.title = element_text(face = "bold", size = 11, color = eva_tinta),
+    legend.text = element_text(size = 10.5, color = eva_tinta),
+    plot.margin = margin(10, 14, 10, 10)
   )
 
 # --------------------------------------------------------------------------
@@ -402,17 +425,24 @@ tabla_fig1$periodo <- factor(tabla_fig1$periodo,
 
 p1 <- ggplot(tabla_fig1,
              aes(x = muestra, y = lecturas_R1, fill = periodo)) +
-  geom_col() +
-  geom_text(aes(label = comma(lecturas_R1)), vjust = -0.4, size = 3) +
+  geom_col(color = eva_tinta, linewidth = 0.3, width = 0.74) +
+  geom_text(aes(label = comma(lecturas_R1)), vjust = -0.45, size = 2.8,
+            color = eva_tinta, fontface = "bold") +
   scale_y_continuous(labels = label_comma(),
-                     expand = expansion(mult = c(0, 0.12))) +
+                     expand = expansion(mult = c(0, 0.14))) +
   scale_fill_manual(values = col_periodo) +
-  labs(x = "Muestra", y = "Lecturas R1 (lecturas)", fill = "Periodo") +
-  tema_fig +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  labs(
+    title = "Profundidad de secuenciación por muestra (MiSeq SOP)",
+    subtitle = "Lecturas R1 contadas desde los archivos FASTQ por periodo tras el destete",
+    x = "Muestra",
+    y = "Lecturas R1",
+    fill = "Periodo"
+  ) +
+  tema_publicacion +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 9.5, color = eva_tinta))
 
 ggsave("figura1_lecturas_por_muestra.png", p1,
-       width = 10, height = 5, dpi = 300, bg = "white")
+       width = 10.5, height = 5.4, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 1 muestra cuántas lecturas R1 trae cada muestra del
@@ -453,38 +483,45 @@ regiones$region <- factor(regiones$region,
                           levels = paste0("V", 1:9))
 
 col_regiones <- c(
-  "V1" = "#E69F00", "V2" = "#56B4E9", "V3" = "#009E73",
-  "V4" = "#F0E442", "V5" = "#0072B2", "V6" = "#D55E00",
-  "V7" = "#CC79A7", "V8" = "#999999", "V9" = "#000000"
+  "V1" = eva_lavanda, "V2" = eva_purpura, "V3" = eva_control,
+  "V4" = eva_magenta, "V5" = eva_violeta, "V6" = eva_ambar,
+  "V7" = eva_naranja, "V8" = eva_rojo02,  "V9" = eva_carmesi
 )
 
 p2 <- ggplot() +
   geom_rect(aes(xmin = 1, xmax = 1542, ymin = 0.6, ymax = 1.4),
-            fill = "#D9D9D9") +
+            fill = "#E5E5E5", color = eva_tinta, linewidth = 0.5) +
   geom_rect(data = regiones,
             aes(xmin = inicio, xmax = fin, ymin = 0.6, ymax = 1.4,
-                fill = region)) +
+                fill = region),
+            color = eva_tinta, linewidth = 0.4) +
   geom_text(data = regiones,
-            aes(x = centro, y = 1.75, label = region),
-            size = 4, fontface = "bold") +
+            aes(x = centro, y = 1.72, label = region),
+            size = 4, fontface = "bold", color = eva_tinta) +
   geom_segment(aes(x = 515, xend = 806, y = 0.15, yend = 0.15),
-               linewidth = 5, color = "#0072B2") +
-  geom_text(aes(x = 660, y = -0.15,
-                label = "Amplicón V4: 515F - 806R (unos 250 pb)"),
-            size = 4, fontface = "bold") +
+               linewidth = 5, color = eva_violeta) +
+  geom_text(aes(x = 660, y = -0.18,
+                label = "Amplicón V4: 515F-806R (unos 250 pb)"),
+            size = 4, fontface = "bold", color = eva_violeta) +
   scale_fill_manual(values = col_regiones) +
   scale_x_continuous(breaks = c(1, 250, 500, 750, 1000, 1250, 1542),
-                     limits = c(0, 1560)) +
-  scale_y_continuous(limits = c(-0.4, 2.1)) +
-  labs(x = "Posición en el gen 16S (pb)", y = NULL) +
-  tema_fig +
+                     limits = c(0, 1560), expand = expansion(mult = c(0.01, 0.01))) +
+  scale_y_continuous(limits = c(-0.45, 2.1)) +
+  labs(
+    title = expression(bold("Esquema del gen ARNr 16S y regiones variables V1-V9 (") * bolditalic("Escherichia coli") * bold(")")),
+    subtitle = "Regiones conservadas (gris), regiones hipervariables V1-V9 y amplicón V4 (515F-806R)",
+    x = "Posición en el gen 16S (pb)",
+    y = NULL
+  ) +
+  tema_publicacion +
   theme(axis.text.y = element_blank(),
         axis.ticks.y = element_blank(),
-        panel.grid = element_blank(),
+        panel.grid.major = element_blank(),
+        panel.grid.minor = element_blank(),
         legend.position = "none")
 
 ggsave("figura2_gen_16s_regiones_variables.png", p2,
-       width = 10, height = 4, dpi = 300, bg = "white")
+       width = 10, height = 4.4, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 2 es un esquema del gen 16S, no un resultado medido: muestra
@@ -497,7 +534,7 @@ ggsave("figura2_gen_16s_regiones_variables.png", p2,
 # las bacterias. El patrón que se ve es que las regiones variables están
 # repartidas por todo el gen y que la V4 es una de las más cortas: va de
 # la posición 576 a la 682, unos 100 pb, dentro del amplicón 515-806 de
-# unos 250 pb que marca la barra azul de abajo. Eso significa que con
+# unos 250 pb que marca la barra violeta de abajo. Eso significa que con
 # los cebadores 515F y 806R se copia un fragmento que trae la región
 # variable V4 completa, rodeada de las puntas conservadas donde se pegan
 # los cebadores. Las posiciones son aproximadas (numeración de E. coli):
@@ -518,17 +555,24 @@ tabla_fig3 <- tabla %>% filter(periodo %in% c("Temprano", "Tardío"))
 tabla_fig3$periodo <- factor(tabla_fig3$periodo,
                              levels = c("Temprano", "Tardío"))
 
-p3 <- ggplot(tabla_fig3, aes(x = periodo, y = lecturas_R1)) +
-  geom_boxplot(fill = "#56B4E9", width = 0.5) +
-  geom_jitter(aes(color = periodo), width = 0.15, size = 3) +
-  scale_color_manual(values = col_periodo) +
-  scale_y_continuous(labels = label_comma()) +
-  labs(x = "Periodo", y = "Lecturas R1 por muestra (lecturas)") +
-  tema_fig +
+p3 <- ggplot(tabla_fig3, aes(x = periodo, y = lecturas_R1, fill = periodo)) +
+  geom_boxplot(width = 0.48, color = eva_tinta, linewidth = 0.6,
+               alpha = 0.35, outlier.shape = NA) +
+  geom_point(position = position_jitter(width = 0.12, seed = 42),
+             shape = 21, size = 3.2, color = eva_tinta, stroke = 0.65) +
+  scale_fill_manual(values = col_periodo) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0.05, 0.08))) +
+  labs(
+    title = "Profundidad de secuenciación por periodo (MiSeq SOP)",
+    subtitle = "Muestras tempranas (días 0-9) frente a tardías (días 141-150), excluyendo Mock",
+    x = "Periodo",
+    y = "Lecturas R1 por muestra"
+  ) +
+  tema_publicacion +
   theme(legend.position = "none")
 
 ggsave("figura3_lecturas_por_periodo.png", p3,
-       width = 7, height = 5, dpi = 300, bg = "white")
+       width = 7.5, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 3 compara la profundidad de secuenciación entre los dos

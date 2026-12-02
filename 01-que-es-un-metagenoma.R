@@ -183,23 +183,45 @@ cat("Memoria de SPAdes / memoria de MEGAHIT =", round(mem_spades / mem_megahit, 
 # --------------------------------------------------------------------------
 # 5. Paleta y tema
 # --------------------------------------------------------------------------
-# Paleta Okabe-Ito (compatible con visión de color deficiente).
+# Paleta EVA-01 (Publication Light) + acentos de contraste EVA-02.
+eva_control <- "#90EE90"
+eva_purpura <- "#8E7CC3"
+eva_magenta <- "#FF1493"
+eva_violeta <- "#5E4396"
+eva_lavanda <- "#C5B4E3"
+eva_ambar   <- "#FF9F1C"
+eva_gris    <- "#BDBDBD"
+eva_rojo02  <- "#E63946"
+eva_naranja <- "#FF6B00"
+eva_tinta   <- "#1A1A1A"
+eva_subtxt  <- "#4A4A4A"
+
 col_ensamblador <- c(
-  "SPAdes" = "#0072B2",
-  "MEGAHIT" = "#D55E00",
-  "metaSPAdes" = "#009E73",
-  "IDBA-UD" = "#CC79A7"
+  "SPAdes"     = eva_purpura,
+  "MEGAHIT"    = eva_rojo02,
+  "metaSPAdes" = eva_magenta,
+  "IDBA-UD"    = eva_ambar
 )
 
-# Tema común: sin título dentro de la imagen, leyenda abajo, títulos de
-# ejes en negrita.
-tema_fig <- theme_minimal(base_size = 12) +
+# Tema común de publicación: marco negro nítido, cuadrícula mayor punteada,
+# sin cuadrícula menor, títulos centrados, leyenda abajo y ejes en negrita.
+tema_publicacion <- theme_minimal(base_size = 12) +
   theme(
+    plot.title = element_text(face = "bold", size = 13, hjust = 0.5, color = eva_tinta),
+    plot.subtitle = element_text(size = 10.5, hjust = 0.5, color = eva_subtxt),
+    plot.title.position = "plot",
+    axis.title = element_text(face = "bold", size = 12, color = eva_tinta),
+    axis.text = element_text(size = 10.5, color = eva_tinta),
+    axis.ticks = element_line(color = eva_tinta, linewidth = 0.5),
+    panel.border = element_rect(color = eva_tinta, fill = NA, linewidth = 0.7),
+    panel.grid.major = element_line(color = "gray84", linetype = "dotted", linewidth = 0.45),
+    panel.grid.minor = element_blank(),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
     legend.position = "bottom",
-    legend.title = element_text(face = "bold"),
-    axis.title = element_text(face = "bold"),
-    axis.text = element_text(size = 11),
-    panel.grid.minor = element_blank()
+    legend.title = element_text(face = "bold", size = 11, color = eva_tinta),
+    legend.text = element_text(size = 10.5, color = eva_tinta),
+    plot.margin = margin(10, 14, 10, 10)
   )
 
 # --------------------------------------------------------------------------
@@ -207,7 +229,7 @@ tema_fig <- theme_minimal(base_size = 12) +
 # --------------------------------------------------------------------------
 # Los cuatro ensambladores con el ensamblaje más grande (SPAdes, MEGAHIT,
 # metaSPAdes e IDBA-UD). El eje horizontal es el umbral de longitud
-# mínima en pares de bases (bp). El eje vertical es el número de contigs
+# mínima en pares de bases (pb). El eje vertical es el número de contigs
 # que alcanzan ese umbral. El eje vertical usa escala logarítmica (log10)
 # porque el número de contigs cae de cientos de miles a unos pocos: en
 # escala lineal solo se vería el primer punto y el resto quedaría pegado
@@ -217,15 +239,26 @@ ens_fig1 <- ens %>%
 ens_fig1$ensamblador <- factor(ens_fig1$ensamblador,
                                levels = c("SPAdes", "MEGAHIT", "metaSPAdes", "IDBA-UD"))
 
-p1 <- ggplot(ens_fig1, aes(x = threshold_bp, y = contigs, color = ensamblador, group = ensamblador)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 2.5) +
+p1 <- ggplot(ens_fig1, aes(x = threshold_bp, y = contigs,
+                           color = ensamblador, fill = ensamblador,
+                           group = ensamblador)) +
+  geom_line(linewidth = 1.05) +
+  geom_point(shape = 21, size = 3.0, color = eva_tinta, stroke = 0.6) +
+  scale_x_continuous(labels = label_comma()) +
   scale_y_log10(labels = label_comma()) +
   scale_color_manual(values = col_ensamblador) +
-  labs(x = "Minimum contig length (bp)", y = "Number of contigs (log scale)", color = "Assembler") +
-  tema_fig
+  scale_fill_manual(values = col_ensamblador) +
+  labs(
+    title = "Contigs retenidos según el umbral de longitud (Tara Oceans)",
+    subtitle = "Cuatro ensambladores principales evaluados con MetaQUAST",
+    x = "Longitud mínima de contig (pb)",
+    y = expression(bold("Número de contigs (escala ") * bold(log)[bold("10")] * bold(")")),
+    color = "Ensamblador",
+    fill = "Ensamblador"
+  ) +
+  tema_publicacion
 
-ggsave("figura1_contigs_umbral.png", p1, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura1_contigs_umbral.png", p1, width = 9.2, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 1 muestra cuántos contigs quedan al exigir una longitud
@@ -251,7 +284,7 @@ ggsave("figura1_contigs_umbral.png", p1, width = 9, height = 5, dpi = 300, bg = 
 # --------------------------------------------------------------------------
 # Comparamos el N50 de los nueve ensambladores sobre el mismo metagenoma.
 # El eje horizontal es el ensamblador, ordenado de mayor a menor N50, y
-# el eje vertical es el N50 en pares de bases (bp).
+# el eje vertical es el N50 en pares de bases (pb).
 n50 <- met %>% filter(metrica == "n50_bp")
 n50$ensamblador <- factor(n50$ensamblador,
                           levels = c("Omega", "SPAdes", "Ray Meta", "IDBA-UD",
@@ -259,14 +292,21 @@ n50$ensamblador <- factor(n50$ensamblador,
                                      "Velvet"))
 
 p2 <- ggplot(n50, aes(x = ensamblador, y = valor)) +
-  geom_col(fill = "#0072B2") +
-  geom_text(aes(label = comma(valor)), vjust = -0.4, size = 3.5) +
-  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
-  labs(x = NULL, y = "N50 (bp)") +
-  tema_fig +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  geom_col(fill = eva_purpura, color = eva_tinta, linewidth = 0.35, width = 0.68) +
+  geom_text(aes(label = comma(valor)), vjust = -0.45, size = 3.5,
+            color = eva_tinta, fontface = "bold") +
+  scale_x_discrete(labels = function(x) gsub(" ", "\n", x)) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.14))) +
+  labs(
+    title = "Continuidad del ensamblaje metagenómico (N50, Tara Oceans)",
+    subtitle = "Nueve ensambladores ordenados de mayor a menor N50 (MetaQUAST)",
+    x = NULL,
+    y = "N50 (pb)"
+  ) +
+  tema_publicacion +
+  theme(axis.text.x = element_text(size = 9.5, color = eva_tinta))
 
-ggsave("figura2_metricas_n50.png", p2, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura2_metricas_n50.png", p2, width = 9.5, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 2 compara el N50 de los nueve ensambladores sobre el mismo
