@@ -38,9 +38,14 @@ están en la carpeta: no hace falta descargarlos a mano.
    Qué es un amplicón, regiones variables V3-V4, qué mide un estudio
    16S y qué no mide, y los datos públicos del bloque. Se cuentan las
    lecturas de cada muestra desde cero.
-2. **02 — DADA2: de lecturas a tabla de ASVs** (en preparación).
+2. **02 — DADA2: de lecturas a tabla de ASVs** (`02-dada2-de-lecturas-a-tabla-de-asvs.R`).
    Control de calidad, filtrado, denoising, fusión de pares y quitar
-   quimeras; qué es un ASV y en qué se diferencia de un OTU.
+   quimeras; qué es un ASV y en qué se diferencia de un OTU. Se
+   procesan las 20 muestras del bloque y queda la tabla de ASVs
+   (`datos_tabla_asv.csv`, con las secuencias en
+   `datos_secuencias_asv.csv`), el seguimiento por paso
+   (`datos_seguimiento_dada2.csv`) y los ASVs por muestra
+   (`datos_asv_por_muestra.csv`).
 3. **03 — Asignación taxonómica** (en preparación). Asignar cada ASV
    con la base de referencia SILVA y leer en qué nivel se queda cada
    asignación.

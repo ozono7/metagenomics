@@ -2,3 +2,5 @@
 MiSeq_SOP/
 miseqsopdata.zip
 *.zip
+# Lecturas filtradas por DADA2 (se regeneran al correr la lección 02)
+filtradas/
