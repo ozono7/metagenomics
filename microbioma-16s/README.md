@@ -46,9 +46,18 @@ están en la carpeta: no hace falta descargarlos a mano.
    `datos_secuencias_asv.csv`), el seguimiento por paso
    (`datos_seguimiento_dada2.csv`) y los ASVs por muestra
    (`datos_asv_por_muestra.csv`).
-3. **03 — Asignación taxonómica** (en preparación). Asignar cada ASV
-   con la base de referencia SILVA y leer en qué nivel se queda cada
-   asignación.
+3. **03 — Asignación taxonómica** (`03-asignacion-taxonomica-silva.R`).
+   Asignar cada ASV con la base de referencia SILVA 138.2
+   (assignTaxonomy hasta género y addSpecies para la especie) y leer
+   en qué nivel se queda cada asignación: de los 232 ASVs, 210 llegan
+   a familia (90.5%), 127 a género (54.7%) y 16 a especie (6.9%).
+   Quedan la tabla taxonómica (`datos_taxonomia_asv.csv`), la
+   asignación por nivel (`datos_asignacion_por_nivel.csv`), la
+   composición por filo (`datos_composicion_filo.csv`), los géneros
+   más abundantes (`datos_generos_top.csv`) y la composición por
+   familia y periodo (`datos_composicion_familia_periodo.csv`). La
+   referencia SILVA se descarga sola al correr el script (140 MB y
+   69.9 MB, en la carpeta `referencia_silva/`).
 4. **04 — Diversidad alfa y beta** (en preparación). Riqueza, Shannon,
    Simpson; Bray-Curtis y UniFrac; ordenación con PCoA.
 5. **05 — Visualización y abundancia diferencial** (en preparación).
@@ -75,10 +84,10 @@ y qué significa.
 ## Requisitos
 
 - R (versión 4.3 o posterior) y RStudio, o la terminal con Rscript.
-- Paquetes de R: ggplot2, dplyr, readr, scales. Se instalan con:
-  `install.packages(c("ggplot2", "dplyr", "readr", "scales"))`
-- DADA2 y phyloseq (lecciones 02 y 03) se instalan desde Bioconductor:
-  `BiocManager::install(c("dada2", "phyloseq"))`
+- Paquetes de R: ggplot2, dplyr, readr, scales, tidyr. Se instalan con:
+  `install.packages(c("ggplot2", "dplyr", "readr", "scales", "tidyr"))`
+- DADA2 (lecciones 02 y 03) se instala desde Bioconductor:
+  `BiocManager::install("dada2")`
 
 El bloque es completo y funcional en una computadora normal, sin
 supercomputadora: los datos son públicos y pequeños.

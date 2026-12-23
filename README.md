@@ -90,5 +90,6 @@ y comparar comunidades. Todo desde cero, en R y en español, con los datos
 públicos del procedimiento estándar de MiSeq del laboratorio de Schloss
 (heces de ratón, región V4, Illumina MiSeq 2x250).
 
-- **Lista:** lección 01, Qué es el microbioma y el gen 16S.
-- **En preparación:** lecciones 02 a 05.
+- **Lista:** lecciones 01, 02 y 03: Qué es el microbioma y el gen 16S,
+  DADA2: de lecturas a tabla de ASVs, y Asignación taxonómica con SILVA.
+- **En preparación:** lecciones 04 a 05.

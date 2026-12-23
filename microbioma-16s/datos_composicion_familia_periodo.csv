@@ -1,0 +1,19 @@
+periodo,familia,abundancia_relativa_media
+Temprano,Bacteroidaceae,6.615033385482438
+Temprano,Erysipelotrichaceae,0.3182984761513023
+Temprano,Lachnospiraceae,25.52632874992171
+Temprano,Lactobacillaceae,4.632886222760422
+Temprano,Muribaculaceae,47.68137090158075
+Temprano,Oscillospiraceae,3.9034212923596545
+Temprano,Otras,3.5859031290523444
+Temprano,Rikenellaceae,5.427549851559178
+Temprano,Sin asignar,2.3092079911322
+Tardío,Bacteroidaceae,4.488452536665049
+Tardío,Erysipelotrichaceae,1.9497485487483885
+Tardío,Lachnospiraceae,14.195399500257727
+Tardío,Lactobacillaceae,5.7751615227813
+Tardío,Muribaculaceae,64.91803297202505
+Tardío,Oscillospiraceae,1.4919911445363017
+Tardío,Otras,2.6225118182377876
+Tardío,Rikenellaceae,3.1917727634690323
+Tardío,Sin asignar,1.3669291932793652

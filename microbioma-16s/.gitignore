@@ -4,3 +4,6 @@ miseqsopdata.zip
 *.zip
 # Lecturas filtradas por DADA2 (se regeneran al correr la lección 02)
 filtradas/
+# Referencia SILVA 138.2 (se descarga sola al correr la lección 03;
+# son 140 MB y 69.9 MB y GitHub no acepta archivos de más de 100 MB)
+referencia_silva/
